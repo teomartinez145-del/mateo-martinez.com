@@ -700,29 +700,28 @@ body {
   .gw-video__wrap { max-width: 1200px; border-radius: 14px; }
 }
 
-/* ---------- Tablet: 768px – 1023px ---------- */
-@media screen and (min-width: 768px) and (max-width: 1023px) {
+/* ---------- Tablet Portrait & General (744px – 1024px) ---------- */
+@media screen and (min-width: 744px) and (max-width: 1024px) {
   /* 00 top bar */
   .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
   .gw-back { padding: 10px 18px; font-size: 0.85rem; }
 
-  /* 01 hero */
-  .gw-hero { height: 55vh; min-height: 160px; }
+  /* 01 hero: min-height protege el contenido en pantallas bajas */
+  .gw-hero { height: 55vh; min-height: 400px; }
   .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
   .gw-hero__icon { width: 240px; margin-bottom: -20px; }
-  .gw-title { font-size: 64px; }
+  .gw-title { font-size: clamp(48px, 7vw, 64px); }
   .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
 
   /* shared sections */
-  .gw-section { padding: 88px 40px; }
+  .gw-section { padding: clamp(64px, 8vw, 88px) 40px; }
 
-  /* 03 palette */
+  /* 03 palette: altura adaptable para evitar recortes */
   .gw-palette { padding: 72px 40px; }
-  .gw-colors { height: 660px; border-radius: 18px; }
+  .gw-colors { height: clamp(460px, 60vh, 660px); border-radius: 18px; }
   .gw-color.is-active { flex-grow: 5; }
 
-  /* 04 logo: 3 tiles in a row. The logo is sized by width (no
-     percentage heights) so it looks right on every tablet, iPad included */
+  /* 04 logo: 3 tiles en fila */
   .gw-logo { padding: 64px 32px; }
   .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .gw-logo__tile {
@@ -733,7 +732,7 @@ body {
   }
   .gw-logo__img { width: 80%; height: auto; max-height: 86%; }
 
-  /* 05 icon: 2 tiles in a row, same method as the logo */
+  /* 05 icon: 2 tiles en fila */
   .gw-icon { padding: 0 32px 64px; }
   .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .gw-icon__panel {
@@ -752,7 +751,7 @@ body {
   .gw-carousel__dots { gap: 10px; margin-top: 22px; }
   .gw-dot { width: 44px; }
 
-  /* 08 website design: wireframe and final side by side */
+  /* 08 website design: wireframe y final lado a lado */
   .gw-web__tab { padding: 10px 16px; }
   .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
   .gw-web__frame { max-height: min(70vh, 620px); }
@@ -760,6 +759,14 @@ body {
 
   /* 09 video */
   .gw-video__wrap { max-width: 100%; border-radius: 14px; }
+}
+
+/* ---------- Tablet Landscape (Horizontal: 1024px – 1366px con poca altura) ---------- */
+@media screen and (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+  .gw-hero { height: 75vh; min-height: 440px; }
+  .gw-hero__icon { width: 200px; }
+  .gw-colors { height: min(520px, 72vh); }
+  .gw-web__frame { max-height: 72vh; }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
