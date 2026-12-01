@@ -392,7 +392,18 @@ body {
 .gw-logo__tile--shade { background: var(--gw-shade); }
 .gw-logo__tile--mist  { background: var(--gw-mist); }
 .gw-logo__tile--navy  { background: var(--gw-navy); }
-.gw-logo__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gw-logo__tile { position: relative; }
+/* the logo is centered inside its tile with a fixed box (width/height set
+   per screen size below) and keeps its proportions with object-fit */
+.gw-logo__img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
 
 /* =====================================================================
@@ -416,7 +427,11 @@ body {
 }
 .gw-icon__panel--light { background: var(--gw-mist); }
 .gw-icon__panel--dark  { background: var(--gw-navy); }
+.gw-icon__panel { position: relative; }
 .gw-icon__img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   display: block;
   object-fit: contain;
 }
@@ -671,16 +686,18 @@ body {
   .gw-colors { height: 720px; border-radius: 18px; }
   .gw-color.is-active { flex-grow: 5; }
 
-  /* 04 logo: 3 tiles in a row */
+  /* 04 logo: 3 tiles in a row. Sized by width (no percentage heights)
+     so it also looks right on iPads in landscape and the iPad Pro */
   .gw-logo { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px); }
   .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
-  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 12%; }
+  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 0; }
+  .gw-logo__img { width: 76%; height: 68%; }
 
-  /* 05 icon: 2 tiles in a row */
+  /* 05 icon: 2 tiles in a row, same method */
   .gw-icon { padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px); }
   .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
-  .gw-icon__panel { aspect-ratio: 4 / 3; padding: clamp(20px, 3vw, 40px); }
-  .gw-icon__img { width: 80%; height: 80%; }
+  .gw-icon__panel { aspect-ratio: 4 / 3; padding: 0; }
+  .gw-icon__img { width: 70%; height: 66%; }
 
   /* 06 typography */
   .gw-type { padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
@@ -700,48 +717,45 @@ body {
   .gw-video__wrap { max-width: 1200px; border-radius: 14px; }
 }
 
-/* ---------- Tablet Portrait & General (744px – 1024px) ---------- */
-@media screen and (min-width: 744px) and (max-width: 1024px) {
+/* ---------- Tablet: 768px – 1023px ---------- */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
   /* 00 top bar */
   .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
   .gw-back { padding: 10px 18px; font-size: 0.85rem; }
 
-  /* 01 hero: min-height protege el contenido en pantallas bajas */
-  .gw-hero { height: 55vh; min-height: 400px; }
+  /* 01 hero */
+  .gw-hero { height: 55vh; min-height: 160px; }
   .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
   .gw-hero__icon { width: 240px; margin-bottom: -20px; }
-  .gw-title { font-size: clamp(48px, 7vw, 64px); }
+  .gw-title { font-size: 64px; }
   .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
 
   /* shared sections */
-  .gw-section { padding: clamp(64px, 8vw, 88px) 40px; }
+  .gw-section { padding: 88px 40px; }
 
-  /* 03 palette: altura adaptable para evitar recortes */
+  /* 03 palette */
   .gw-palette { padding: 72px 40px; }
-  .gw-colors { height: clamp(460px, 60vh, 660px); border-radius: 18px; }
+  .gw-colors { height: 660px; border-radius: 18px; }
   .gw-color.is-active { flex-grow: 5; }
 
-  /* 04 logo: 3 tiles en fila */
+  /* 04 logo: 3 tiles in a row. The logo is sized by width (no
+     percentage heights) so it looks right on every tablet, iPad included */
   .gw-logo { padding: 64px 32px; }
   .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .gw-logo__tile {
-    display: grid;
-    place-items: center;
     aspect-ratio: 4 / 3;
     padding: 0;
   }
-  .gw-logo__img { width: 80%; height: auto; max-height: 86%; }
+  .gw-logo__img { width: 80%; height: 76%; }
 
-  /* 05 icon: 2 tiles en fila */
+  /* 05 icon: 2 tiles in a row, same method as the logo */
   .gw-icon { padding: 0 32px 64px; }
   .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .gw-icon__panel {
-    display: grid;
-    place-items: center;
     aspect-ratio: 4 / 3;
     padding: 0;
   }
-  .gw-icon__img { width: 56%; height: auto; max-height: 78%; }
+  .gw-icon__img { width: 70%; height: 70%; }
 
   /* 06 typography */
   .gw-type { padding-left: 24px; padding-right: 24px; }
@@ -751,7 +765,7 @@ body {
   .gw-carousel__dots { gap: 10px; margin-top: 22px; }
   .gw-dot { width: 44px; }
 
-  /* 08 website design: wireframe y final lado a lado */
+  /* 08 website design: wireframe and final side by side */
   .gw-web__tab { padding: 10px 16px; }
   .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
   .gw-web__frame { max-height: min(70vh, 620px); }
@@ -759,14 +773,6 @@ body {
 
   /* 09 video */
   .gw-video__wrap { max-width: 100%; border-radius: 14px; }
-}
-
-/* ---------- Tablet Landscape (Horizontal: 1024px – 1366px con poca altura) ---------- */
-@media screen and (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
-  .gw-hero { height: 75vh; min-height: 440px; }
-  .gw-hero__icon { width: 200px; }
-  .gw-colors { height: min(520px, 72vh); }
-  .gw-web__frame { max-height: 72vh; }
 }
 
 /* ---------- Mobile: up to 767px ---------- */
@@ -795,28 +801,25 @@ body {
   .gw-color__actions { justify-content: flex-start; }
   .gw-toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 
-  /* 04 logo: one tile per row, logo sized by width so it never
-     stretches or overflows on phones (no percentage heights) */
+  /* 04 logo: one tile per row on phones, 3 in a row on wider screens
+     like the iPad mini (744px). The logo keeps its proportions
+     (object-fit: contain) and never overflows its tile. */
   .gw-logo { padding: 48px 16px 32px; }
-  .gw-logo__grid { grid-template-columns: 1fr; gap: 12px; }
+  .gw-logo__grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .gw-logo__tile {
-    display: grid;
-    place-items: center;
     aspect-ratio: 4 / 3;
     padding: 0;
   }
-  .gw-logo__img { width: 78%; height: auto; max-height: 86%; }
+  .gw-logo__img { width: 80%; height: 76%; }
 
-  /* 05 icon: the two tiles side by side, square */
+  /* 05 icon: the two tiles side by side */
   .gw-icon { padding: 0 16px 48px; }
   .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .gw-icon__panel {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     padding: 0;
   }
-  .gw-icon__img { width: 80%; height: auto; max-height: 84%; }
+  .gw-icon__img { width: 80%; height: 76%; }
 
   /* 06 typography */
   .gw-type { padding-left: 12px; padding-right: 12px; }
