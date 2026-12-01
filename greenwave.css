@@ -1,0 +1,839 @@
+/* =====================================================================
+   GreenWave — Brand Identity case study
+   ---------------------------------------------------------------------
+   CONTENTS (numbers match the sections in greenwave.html)
+     Base          Reset, colors, page width, shared section styles
+     Scroll reveal Fade/slide-in animation used by [data-reveal]
+     00  Top bar
+     01  Hero
+     02  Brand story
+     03  Color palette (accordion + copy toast)
+     04  Logo versions
+     05  Icon on light / dark
+     06  Typography
+     07  Stationery & collateral (carousel)
+     08  Website design (tabs + wireframe / final)
+     09  Website walkthrough (video)
+     Utilities     Missing-image placeholder
+     Responsive    Desktop 1024px+ · Tablet 768–1023px · Mobile up to 767px
+     Reduced motion
+   ===================================================================== */
+
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+:root {
+  /* brand colors */
+  --gw-teal:  #01a27b;   /* Deep Teal  */
+  --gw-green: #42b83a;   /* Leaf Green */
+  --gw-navy:  #2c3647;   /* Slate Navy */
+  --gw-white: #ffffff;   /* White      */
+  --gw-mist:  #eff6f5;   /* Mist       */
+
+  /* helpers */
+  --gw-cream: #f4f1ea;   /* text on dark backgrounds */
+  --gw-ink:   #1d2532;   /* darker navy for media frames */
+  --gw-shade: #b9cac6;   /* darker Mist: tile behind the full-color logo */
+  --gw-ease:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { text-decoration: none; color: inherit; }
+img, video { max-width: 100%; }
+
+/* never allow sideways page scroll on any screen */
+html, body { overflow-x: hidden; }
+
+body {
+  max-width: 1600px;
+  margin: 0 auto;
+  background: var(--gw-mist);
+  color: var(--gw-navy);
+  font-family: 'Archivo', -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* shared section spacing */
+.gw-section {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.gw-section--dark { max-width: none; background: var(--gw-navy); }
+.gw-section--dark .gw-full-img { max-width: 1400px; margin: 0 auto; }
+
+/* small uppercase label above each section */
+.gw-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gw-teal);
+}
+.gw-eyebrow--onDark { color: var(--gw-cream); opacity: 0.85; }
+
+/* full-width image used by several sections */
+.gw-full-img { display: block; width: 100%; border-radius: 12px; }
+
+
+/* =====================================================================
+   SCROLL REVEAL
+   Elements with data-reveal start hidden and animate in when they
+   scroll into view (greenwave.js · 03 adds .is-visible).
+   ===================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s var(--gw-ease);
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+}
+[data-reveal="up"]    { transform: translateY(28px); }
+[data-reveal="left"]  { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="fade"]  { transform: translateY(16px); }
+[data-reveal="zoom"]  { transform: scale(1.12); transition-duration: 1.6s; }
+[data-reveal="logo"]  {
+  transform: scale(0.7) rotate(-6deg);
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+
+/* =====================================================================
+   00 · TOP BAR
+   ===================================================================== */
+.gw-topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;   /* only the button itself is clickable */
+}
+.gw-back {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  border-radius: 999px;
+  background: rgba(44, 54, 71, 0.55);
+  backdrop-filter: blur(6px);
+  color: var(--gw-cream);
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.gw-back:hover { background: var(--gw-teal); transform: translateX(-3px); }
+
+
+/* =====================================================================
+   01 · HERO
+   ===================================================================== */
+.gw-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--gw-navy);
+}
+.gw-hero__media { position: absolute; inset: 0; }
+.gw-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gw-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(44,54,71,0.35) 0%, rgba(44,54,71,0.45) 50%, rgba(44,54,71,0.65) 100%);
+}
+.gw-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 18px);
+  width: 100%;
+  text-align: center;
+}
+.gw-hero__icon { height: auto; }
+.gw-title {
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--gw-cream);
+}
+.gw-tagline {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gw-cream);
+  opacity: 0.85;
+}
+
+/* "Scroll" hint at the bottom of the hero */
+.gw-scrollcue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gw-cream);
+  opacity: 0.6;
+}
+.gw-scrollcue span {
+  width: 1px;
+  height: 26px;
+  background: var(--gw-cream);
+  animation: gw-scrollcue 1.6s ease-in-out infinite;
+}
+@keyframes gw-scrollcue {
+  0%, 100% { opacity: 0.2; transform: scaleY(0.5); }
+  50%      { opacity: 1;   transform: scaleY(1); }
+}
+
+
+/* =====================================================================
+   02 · BRAND STORY
+   ===================================================================== */
+.gw-story {
+  max-width: none;
+  background: var(--gw-navy);
+  color: var(--gw-cream);
+  text-align: center;
+}
+.gw-story__inner { max-width: 900px; margin: 0 auto; }
+.gw-story__text {
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--gw-cream);
+}
+/* each word is wrapped in .kw by the JS and lights up one by one */
+.gw-story__text .kw { opacity: 0.2; color: inherit; transition: opacity 0.05s linear; }
+.gw-story__text .kw.is-lit { opacity: 1; }
+
+
+/* =====================================================================
+   03 · COLOR PALETTE
+   Vertical accordion: one band is open at a time (hover on mouse,
+   tap/focus on touch). The open band grows and shows HEX / RGB / CMYK
+   plus the copy buttons.
+   ===================================================================== */
+.gw-palette {
+  max-width: 1600px;
+  margin: 0 auto;
+  background: var(--gw-mist);
+}
+.gw-colors {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(44, 54, 71, 0.12);
+}
+
+/* one color band */
+.gw-color {
+  --swatch-color: var(--gw-teal);
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(14px, 2.2vw, 28px) clamp(18px, 3vw, 40px);
+  background: var(--swatch-color);
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: flex-grow 0.65s var(--gw-ease);
+}
+.gw-color--light { color: var(--gw-navy); }     /* dark text on White / Mist */
+.gw-color:focus-visible { box-shadow: inset 0 0 0 3px var(--gw-navy); }
+
+.gw-color__label {
+  margin-bottom: 2px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.gw-color__name {
+  font-size: clamp(1.3rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transition: font-size 0.5s ease;
+}
+.gw-color.is-active .gw-color__name { font-size: clamp(1.9rem, 5vw, 4rem); }
+
+/* values + buttons, bottom-right of the open band */
+.gw-color__details {
+  position: absolute;
+  right: clamp(18px, 3vw, 40px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.5s var(--gw-ease), visibility 0s 0.35s;
+}
+.gw-color.is-active .gw-color__details {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease 0.2s, transform 0.6s var(--gw-ease) 0.2s, visibility 0s;
+}
+
+/* a single value (click = copy) */
+.gw-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.gw-value:hover, .gw-value:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+.gw-color--light .gw-value:hover, .gw-color--light .gw-value:focus-visible { background: rgba(44, 54, 71, 0.1); }
+.gw-value small { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.gw-value span { font-size: clamp(0.9rem, 1.6vw, 1.15rem); font-weight: 700; letter-spacing: 0.02em; }
+
+/* "Copy HEX" + "Copy & open Figma" buttons */
+.gw-color__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.gw-action {
+  padding: 9px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.gw-action:hover, .gw-action:focus-visible { background: #fff; color: var(--gw-navy); outline: none; }
+.gw-color--light .gw-action:hover, .gw-color--light .gw-action:focus-visible { background: var(--gw-navy); color: #fff; }
+
+/* vertical "GreenWave" word on the left of the open band */
+.gw-color__side {
+  position: absolute;
+  left: clamp(18px, 3vw, 40px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.2s;
+}
+.gw-color.is-active .gw-color__side { opacity: 0.55; }
+
+/* "copied" message at the bottom of the screen */
+.gw-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--gw-navy);
+  box-shadow: 0 12px 30px rgba(44, 54, 71, 0.35);
+  color: var(--gw-cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.3s ease, transform 0.4s var(--gw-ease);
+}
+.gw-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* =====================================================================
+   04 · LOGO VERSIONS
+   Title + three tiles on a white background:
+   full color on a darker Mist (so the white parts show), black on Mist,
+   white on Slate Navy. Change --gw-shade (Base) to adjust tile 1.
+   ===================================================================== */
+.gw-logo {
+  background: var(--gw-white);
+}
+.gw-logo__title,
+.gw-logo__grid { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.gw-logo__grid { display: grid; }
+.gw-logo__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+.gw-logo__tile--shade { background: var(--gw-shade); }
+.gw-logo__tile--mist  { background: var(--gw-mist); }
+.gw-logo__tile--navy  { background: var(--gw-navy); }
+.gw-logo__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+
+/* =====================================================================
+   05 · ICON ON LIGHT / DARK
+   Same layout as the logo section: white background, title, and the
+   icons inside rounded tiles — color icon on Mist, white icon on Navy.
+   The icon fills most of its tile but keeps its own proportions
+   (object-fit: contain), so it is never cropped.
+   ===================================================================== */
+.gw-icon {
+  background: var(--gw-white);
+}
+.gw-icon__title,
+.gw-icon__grid { max-width: 1400px; margin-left: auto; margin-right: auto; }
+.gw-icon__grid { display: grid; }
+.gw-icon__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+.gw-icon__panel--light { background: var(--gw-mist); }
+.gw-icon__panel--dark  { background: var(--gw-navy); }
+.gw-icon__img {
+  display: block;
+  object-fit: contain;
+}
+
+
+/* =====================================================================
+   06 · TYPOGRAPHY
+   A bit wider than the other sections so the specimen reads larger.
+   ===================================================================== */
+.gw-type {
+  max-width: 1560px;
+  background: var(--gw-mist);
+}
+
+
+/* =====================================================================
+   07 · STATIONERY & COLLATERAL (carousel)
+   Moves left -> right: the next slide comes in from the right and the
+   current one leaves to the left. Auto-advances, loops, pauses on
+   hover/focus. To reverse, swap the two translateX values below.
+   ===================================================================== */
+.gw-carousel { max-width: 1400px; margin: 0 auto; }
+.gw-carousel__stage {
+  display: grid;            /* all slides share one cell */
+  overflow: hidden;
+  background: var(--gw-ink);
+}
+.gw-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  transform: translateX(100%);     /* waiting slides sit off to the right */
+  transition: none;
+}
+.gw-slide img, .gw-slide .gw-imgfallback { display: block; width: 100%; }
+.gw-slide.is-active,
+.gw-slide.is-leaving {
+  visibility: visible;
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.gw-slide.is-active  { transform: translateX(0); }
+.gw-slide.is-leaving { transform: translateX(-100%); }  /* leaves to the left */
+
+/* progress dots: the active one fills up during the interval */
+.gw-carousel__dots { display: flex; justify-content: center; }
+.gw-carousel__dots:empty { display: none; }
+.gw-dot {
+  position: relative;
+  height: 4px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(244, 241, 234, 0.25);
+  cursor: pointer;
+}
+.gw-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gw-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.gw-dot.is-active::after { animation: gw-dot-fill var(--gw-interval, 5s) linear forwards; }
+.gw-dot.is-done::after { transform: scaleX(1); }
+.gw-carousel.is-paused .gw-dot.is-active::after { animation-play-state: paused; }
+.gw-dot:focus-visible { outline: 2px solid var(--gw-cream); outline-offset: 4px; }
+@keyframes gw-dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+
+/* =====================================================================
+   08 · WEBSITE DESIGN
+   ===================================================================== */
+.gw-web { max-width: 1600px; background: var(--gw-mist); }
+
+/* page tabs */
+.gw-web__tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(22px, 3vw, 36px); }
+.gw-web__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #dde8e5;
+  color: var(--gw-navy);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.gw-web__tab span { font-size: 0.65rem; letter-spacing: 0.12em; opacity: 0.6; }
+.gw-web__tab:hover { background: #cfdedb; transform: translateY(-2px); }
+.gw-web__tab.is-active { background: var(--gw-teal); color: #fff; }
+.gw-web__tab.is-active span { opacity: 0.85; }
+.gw-web__tab:focus-visible,
+.gw-web__arrow:focus-visible { outline: 3px solid var(--gw-navy); outline-offset: 2px; }
+
+/* pages: all share one grid cell, so the stage keeps the tallest
+   height and switching pages never makes the layout jump */
+.gw-web__stage { display: grid; overflow: hidden; }
+.gw-web__page {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(60px);
+  transition: opacity 0.5s ease, transform 0.7s var(--gw-ease), visibility 0s 0.7s;
+}
+/* going back (e.g. About -> Homepage): pages come in from the left */
+.gw-web__stage[data-dir="back"] .gw-web__page { transform: translateX(-60px); }
+.gw-web__page.is-leaving { transform: translateX(-60px); }
+.gw-web__stage[data-dir="back"] .gw-web__page.is-leaving { transform: translateX(60px); }
+/* the visible page is always centered — this rule is written with the
+   stage + data-dir so it is stronger than the "back" rule above */
+.gw-web__stage .gw-web__page.is-active,
+.gw-web__stage[data-dir] .gw-web__page.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* wireframe + final design side by side */
+.gw-web__grid {
+  display: grid;
+  align-items: start;
+}
+.gw-web__card { min-width: 0; margin: 0; }
+.gw-web__tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #dde8e5;
+  color: var(--gw-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gw-web__tag--final { background: var(--gw-teal); color: #fff; }
+
+/* full-page designs are tall: the frame scrolls inside itself */
+.gw-web__frame {
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgba(44, 54, 71, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 40px -22px rgba(44, 54, 71, 0.45);
+}
+.gw-web__frame img,
+.gw-web__frame .gw-imgfallback { display: block; width: 100%; min-height: 260px; }
+
+/* previous / next arrows + counter */
+.gw-web__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: clamp(22px, 3vw, 36px); }
+.gw-web__arrow {
+  border: 1.5px solid var(--gw-navy);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gw-navy);
+  font-family: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.gw-web__arrow:hover { background: var(--gw-navy); color: #fff; }
+.gw-web__count {
+  min-width: 70px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: var(--gw-navy);
+}
+
+
+/* =====================================================================
+   09 · WEBSITE WALKTHROUGH (video)
+   ===================================================================== */
+.gw-video__wrap {
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--gw-ink);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+.gw-video__player { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.gw-video__player[hidden] { display: none; }
+
+/* shown instead of the player when the video file is missing */
+.gw-video__missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  color: rgba(244, 241, 234, 0.7);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gw-video__missing[hidden] { display: none; }
+
+
+/* =====================================================================
+   UTILITIES
+   ===================================================================== */
+/* striped box shown when an image file hasn't been uploaded yet */
+.gw-imgfallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, #dce8e5, #dce8e5 10px, #eff6f5 10px, #eff6f5 20px);
+  color: rgba(44, 54, 71, 0.6);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+
+/* =====================================================================
+   RESPONSIVE — standard screen sizes
+   Base styles above = colors, fonts, animations (same on every screen).
+   Sizes and layout live in the three blocks below:
+     Desktop : 1024px and up
+     Tablet  : 768px – 1023px
+     Mobile  : up to 767px
+   Each block uses the same section numbers as the rest of the file.
+   ===================================================================== */
+
+/* ---------- Desktop: 1024px and up ---------- */
+@media screen and (min-width: 1024px) {
+  /* 00 top bar */
+  .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
+  .gw-back { padding: 10px 18px; font-size: 0.85rem; }
+
+  /* 01 hero */
+  .gw-hero { height: 60vh; min-height: 160px; }
+  .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
+  .gw-hero__icon { width: 300px; margin-bottom: -20px; }
+  .gw-title { font-size: 80px; }
+  .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
+
+  /* shared sections */
+  .gw-section { padding: clamp(72px, 12vw, 140px) clamp(20px, 6vw, 96px); }
+
+  /* 03 palette */
+  .gw-palette { padding: clamp(56px, 10vw, 110px) clamp(20px, 6vw, 96px); }
+  .gw-colors { height: 720px; border-radius: 18px; }
+  .gw-color.is-active { flex-grow: 5; }
+
+  /* 04 logo: 3 tiles in a row */
+  .gw-logo { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px); }
+  .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 12%; }
+
+  /* 05 icon: 2 tiles in a row */
+  .gw-icon { padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px); }
+  .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+  .gw-icon__panel { aspect-ratio: 4 / 3; padding: clamp(20px, 3vw, 40px); }
+  .gw-icon__img { width: 80%; height: 80%; }
+
+  /* 06 typography */
+  .gw-type { padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+
+  /* 07 stationery */
+  .gw-carousel__stage { border-radius: 12px; }
+  .gw-carousel__dots { gap: 10px; margin-top: 22px; }
+  .gw-dot { width: 44px; }
+
+  /* 08 website design: wireframe and final side by side */
+  .gw-web__tab { padding: 11px 20px; }
+  .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+  .gw-web__frame { max-height: min(78vh, 720px); }
+  .gw-web__arrow { width: 46px; height: 46px; }
+
+  /* 09 video */
+  .gw-video__wrap { max-width: 1200px; border-radius: 14px; }
+}
+
+/* ---------- Tablet: 768px – 1023px ---------- */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* 00 top bar */
+  .gw-topbar { padding: 18px clamp(20px, 5vw, 48px); }
+  .gw-back { padding: 10px 18px; font-size: 0.85rem; }
+
+  /* 01 hero */
+  .gw-hero { height: 55vh; min-height: 160px; }
+  .gw-hero__content { padding: clamp(24px, 6vw, 80px); }
+  .gw-hero__icon { width: 240px; margin-bottom: -20px; }
+  .gw-title { font-size: 64px; }
+  .gw-tagline { margin-top: -12px; font-size: clamp(1rem, 2vw, 1.35rem); }
+
+  /* shared sections */
+  .gw-section { padding: 88px 40px; }
+
+  /* 03 palette */
+  .gw-palette { padding: 72px 40px; }
+  .gw-colors { height: 660px; border-radius: 18px; }
+  .gw-color.is-active { flex-grow: 5; }
+
+  /* 04 logo: 3 tiles in a row */
+  .gw-logo { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 96px); }
+  .gw-logo__grid { grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+  .gw-logo__tile { aspect-ratio: 4 / 3; padding: 12%; }
+
+  /* 05 icon: 2 tiles in a row */
+  .gw-icon { padding: 0 clamp(20px, 6vw, 96px) clamp(48px, 7vw, 88px); }
+  .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); }
+  .gw-icon__panel { aspect-ratio: 4 / 3; padding: 24px; }
+  .gw-icon__img { width: 84%; height: 84%; }
+
+  /* 06 typography */
+  .gw-type { padding-left: 24px; padding-right: 24px; }
+
+  /* 07 stationery */
+  .gw-carousel__stage { border-radius: 12px; }
+  .gw-carousel__dots { gap: 10px; margin-top: 22px; }
+  .gw-dot { width: 44px; }
+
+  /* 08 website design: wireframe and final side by side */
+  .gw-web__tab { padding: 10px 16px; }
+  .gw-web__grid { grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+  .gw-web__frame { max-height: min(70vh, 620px); }
+  .gw-web__arrow { width: 46px; height: 46px; }
+
+  /* 09 video */
+  .gw-video__wrap { max-width: 100%; border-radius: 14px; }
+}
+
+/* ---------- Mobile: up to 767px ---------- */
+@media screen and (max-width: 767px) {
+  /* 00 top bar */
+  .gw-topbar { padding: 12px 16px; }
+  .gw-back { padding: 8px 14px; font-size: 0.78rem; }
+
+  /* 01 hero */
+  .gw-hero { height: 52vh; min-height: 320px; }
+  .gw-hero__content { padding: 24px 16px; }
+  .gw-hero__icon { width: 150px; margin-bottom: -8px; }
+  .gw-title { font-size: clamp(2.1rem, 11vw, 3rem); }
+  .gw-tagline { margin-top: -4px; font-size: 0.85rem; }
+
+  /* shared sections */
+  .gw-section { padding: 64px 20px; }
+
+  /* 03 palette: values move to the left so they fit */
+  .gw-palette { padding: 56px 16px; }
+  .gw-colors { height: 560px; border-radius: 14px; }
+  .gw-color.is-active { flex-grow: 5.5; }
+  .gw-color__side { display: none; }
+  .gw-color__details { left: clamp(18px, 3vw, 40px); align-items: flex-start; text-align: left; }
+  .gw-value { align-items: flex-start; text-align: left; }
+  .gw-color__actions { justify-content: flex-start; }
+  .gw-toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+
+  /* 04 logo: one tile per row, logo sized by width so it never
+     stretches or overflows on phones (no percentage heights) */
+  .gw-logo { padding: 48px 16px 32px; }
+  .gw-logo__grid { grid-template-columns: 1fr; gap: 12px; }
+  .gw-logo__tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+  }
+  .gw-logo__img { width: 78%; height: auto; max-height: 86%; }
+
+  /* 05 icon: the two tiles side by side, square */
+  .gw-icon { padding: 0 16px 48px; }
+  .gw-icon__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gw-icon__panel {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+  }
+  .gw-icon__img { width: 80%; height: auto; max-height: 84%; }
+
+  /* 06 typography */
+  .gw-type { padding-left: 12px; padding-right: 12px; }
+
+  /* 07 stationery */
+  .gw-carousel__stage { border-radius: 8px; }
+  .gw-carousel__dots { gap: 8px; margin-top: 16px; }
+  .gw-dot { width: 30px; }
+
+  /* 08 website design: tabs scroll sideways, wireframe above final */
+  .gw-web__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding: 0 20px 6px;
+    scrollbar-width: none;
+  }
+  .gw-web__tabs::-webkit-scrollbar { display: none; }
+  .gw-web__tab { flex: 0 0 auto; padding: 10px 16px; }
+  .gw-web__grid { grid-template-columns: 1fr; gap: 28px; }
+  .gw-web__frame { max-height: 70vh; }
+  .gw-web__arrow { width: 44px; height: 44px; }
+
+  /* 09 video */
+  .gw-video__wrap { max-width: 1200px; border-radius: 10px; }
+}
+
+
+/* =====================================================================
+   REDUCED MOTION
+   For visitors who turned off animations in their system settings.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .gw-color, .gw-color__name, .gw-color__details, .gw-color__side, .gw-toast { transition: none !important; }
+  .gw-slide, .gw-slide.is-active, .gw-slide.is-leaving { transition: none !important; }
+  .gw-dot.is-active::after { animation: none; transform: scaleX(1); }
+  .gw-web__page, .gw-web__tab { transition: none !important; }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     Eclipse Entertainment – Find a Theatre page (find-theatre.html)
+     Styles: main-styles.css + theatre-styles.css
+     Scripts: movie-list.js, menu.js, theatre-list.js, theatre.js
+
+     CONTENTS
+       1. HEADER (logo, menu, search, account icons)
+       2. HERO + SEARCH
+       3. FINDER (results list + map)
+       4. TOASTS (small pop-up messages)
+       5. FOOTER
+       6. SCRIPTS (data first, then page logic)
+     ========================================================= -->
+<html lang="en">
+<head>
+  <!-- Page settings -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15121c" />
+  <title>Find a Theatre | Eclipse Entertainment</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Styles: shared site styles first, then this page -->
+  <link rel="stylesheet" href="main-styles.css" />
+  <link rel="stylesheet" href="theatre-styles.css" />
+</head>
+<body class="theatre-page">
+
+  <!-- ================= 1. HEADER (logo, menu, search, account icons) ================= -->
+  <header class="main-header" id="mainHeader">
+    <a href="index.html" class="logo-link">
+      <img src="images/logo.png" alt="Eclipse Entertainment" class="logo">
+    </a>
+
+    <div class="header-menu" id="headerMenu">
+      <nav class="nav-links" aria-label="Main">
+        <a href="find-theatre.html" class="active" aria-current="page">Find a Theatre</a>
+        <a href="food-drinks.html">Food &amp; Drinks</a>
+        <div class="dropdown" id="moreDropdown">
+          <a href="#" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">More <span class="caret">▼</span></a>
+          <!-- The options are filled in by menu.js (same list on every page) -->
+          <div class="dropdown-content">
+            <a href="#">Find Jobs</a>
+            <a href="#">Combo Offers</a>
+            <a href="#">Private Events</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="search-section">
+        <input type="search" id="searchInput" placeholder="Search movies" aria-label="Search movies" enterkeyhint="search" autocomplete="off">
+        <span class="icon" aria-hidden="true">🔍</span>
+      </div>
+    </div>
+
+    <div class="user-icons">
+      <a href="my-eclipse.html#tickets" class="icon-wrapper">
+        <img src="images/ticket.png" alt="" aria-hidden="true">
+        <span>Tickets</span>
+      </a>
+      <a href="my-eclipse.html" class="icon-wrapper" id="accountLink">
+        <img src="images/user.png" alt="" aria-hidden="true">
+        <span>My Eclipse</span>
+      </a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="headerMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <!-- end HEADER -->
+
+  <!-- ================= 2. HERO + SEARCH ================= -->
+  <section class="theatre-hero">
+    <div class="theatre-hero-inner">
+      <p class="hero-eyebrow">7 theatres <span>•</span> Greater Orlando</p>
+      <h1 class="hero-title">Find your Eclipse</h1>
+      <p class="hero-tagline">Search by city or ZIP, share your location, or tell us what matters to you and we'll find your perfect theatre.</p>
+
+      <form class="finder" id="finderForm" novalidate>
+        <div class="finder-field" id="finderField">
+          <span class="finder-icon" aria-hidden="true">📍</span>
+          <input type="text" id="placeInput" placeholder="City or ZIP code (e.g. Winter Park or 32801)" aria-label="City or ZIP code" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="finder-clear" id="clearSearch" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <button type="submit" class="btn-primary finder-btn" id="searchBtn">Search</button>
+        <button type="button" class="locate-btn" id="locateBtn">
+          <span class="locate-dot" aria-hidden="true"></span>Use my location
+        </button>
+      </form>
+
+      <p class="finder-message" id="finderMessage" role="alert" aria-live="assertive"></p>
+      <p class="finder-origin" id="finderOrigin" hidden></p>
+    </div>
+  </section>
+  <!-- end HERO + SEARCH -->
+
+  <!-- ================= 3. FINDER (results list + map) ================= -->
+  <div class="finder-layout">
+
+    <!-- 3a. Mobile: List / Map switch -->
+    <div class="view-switch" role="tablist" aria-label="View">
+      <button type="button" class="view-btn active" data-view="list" role="tab" aria-selected="true">☰ List</button>
+      <button type="button" class="view-btn" data-view="map" role="tab" aria-selected="false">🗺️ Map</button>
+    </div>
+
+    <!-- 3b. Results list -->
+    <main class="results" id="resultsPanel">
+
+      <!-- Experience Matcher (amenity filters) -->
+      <section class="matcher">
+        <div class="matcher-head">
+          <h2>Experience Matcher</h2>
+          <p>Tap what matters to you. Every theatre gets a match score.</p>
+        </div>
+        <div class="matcher-chips" id="matcherChips"></div>
+        <label class="strict-toggle">
+          <input type="checkbox" id="strictToggle">
+          <span class="switch" aria-hidden="true"></span>
+          <span>Only show theatres with <strong>everything</strong> I picked</span>
+        </label>
+      </section>
+
+      <!-- Toolbar: result count + sort -->
+      <div class="results-bar">
+        <p class="results-count" id="resultsCount" aria-live="polite">7 theatres</p>
+        <label class="sort-box">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="match">Best match</option>
+            <option value="distance">Nearest</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Loading skeletons -->
+      <div class="skeleton-list" id="skeletons" hidden>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <!-- Empty / error state -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-art" id="emptyArt" aria-hidden="true">
+          <span class="empty-pin">📍</span>
+          <span class="empty-shadow"></span>
+        </div>
+        <h3 id="emptyTitle">No theatres found</h3>
+        <p id="emptyText"></p>
+        <div class="empty-actions" id="emptyActions"></div>
+      </div>
+
+      <!-- Theatre cards (filled in by theatre.js) -->
+      <div class="theatre-list" id="theatreList"></div>
+    </main>
+    <!-- end Results list -->
+
+    <!-- 3c. Map (Google Maps embed: free, no account needed) -->
+    <aside class="map-panel" id="mapPanel" aria-label="Map">
+      <div class="map-bar">
+        <div class="map-heading">
+          <p class="map-label" id="mapLabel">All 7 theatres</p>
+          <h3 class="map-title" id="mapTitle">Greater Orlando</h3>
+        </div>
+        <a class="btn-primary map-directions" id="mapDirections" href="#" target="_blank" rel="noopener" hidden>Get directions</a>
+      </div>
+
+      <div class="map-frame" id="mapFrameWrap">
+        <iframe id="mapFrame" title="Map of the selected Eclipse theatre" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-loading" id="mapLoading" aria-hidden="true">
+          <span class="map-spinner"></span>Loading map…
+        </div>
+      </div>
+
+      <div class="map-chips" id="mapChips" aria-label="Show a theatre on the map"></div>
+
+      <!-- Shown when the map can't load -->
+      <div class="map-fallback" id="mapFallback" hidden>
+        <span aria-hidden="true">🗺️</span>
+        <h3>The map couldn't load</h3>
+        <p>Check your internet connection. You can still use the list to find a theatre.</p>
+        <button type="button" class="btn-outline" id="retryMap">Try again</button>
+      </div>
+    </aside>
+  </div>
+  <!-- end FINDER -->
+
+  <!-- ================= 4. TOASTS (small pop-up messages) ================= -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ================= 5. FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="Eclipse Entertainment" class="footer-logo">
+        <p>Dine-in theatre. Movies, food and drinks, all from your seat.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Company</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+        <a href="find jobs.html">Careers</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Movies</h4>
+        <a href="index.html#showtimes">Showtimes</a>
+        <a href="find-theatre.html">Theatres</a>
+        <a href="#">3D</a>
+        <a href="#">IMAX</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Events</h4>
+        <a href="#">Groups and Events</a>
+        <a href="#">Birthday Parties</a>
+        <a href="#">Private Watch Party</a>
+        <a href="#">Private Screenings</a>
+        <a href="#">Film Festivals</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Eclipse Entertainment Dine-In Theatre.</p>
+    </div>
+  </footer>
+  <!-- end FOOTER -->
+
+  <!-- ================= 6. SCRIPTS (data first, then page logic) ================= -->
+  <script src="movie-list.js"></script>
+  <script src="menu.js"></script>
+  <script src="theatre-list.js"></script>
+  <script src="theatre.js"></script>
+</body>
+</html>

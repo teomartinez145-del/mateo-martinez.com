@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MateoMartinez | Portfolio</title>
+  <meta name="description" content="Portfolio website of MateoMartinez - Projects, About Me, and Contact information.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="page-transition.js"></script>
+</head>
+
+<body>
+
+  <a class="corner-link" href="about.html">About&nbsp;Me &rarr;</a>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 class="sr-only">Mateo Martinez</h1>
+      <img class="hero-logo-video" src="images/mateo logo.gif" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- ===== Showcase — horizontal scroll-journey through what I do ===== -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-sticky">
+      <div class="showcase-track" id="showcase-track">
+        <div class="showcase-panel" data-panel="01">
+          <div class="showcase-panel__inner">
+            <span class="showcase-panel__num">01</span>
+            <h2 class="showcase-panel__title">Brand Identity</h2>
+            <p class="showcase-panel__text">Logos, visual systems, and style guides built so a business looks like one
+              coherent thing everywhere it shows up — from a business card to a storefront.</p>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="02">
+          <div class="showcase-panel__inner">
+            <span class="showcase-panel__num">02</span>
+            <h2 class="showcase-panel__title">Print Production</h2>
+            <p class="showcase-panel__text">Maprintex — custom direct-to-film apparel and branded print, taken
+              from concept through client approval to the final delivered piece.</p>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="03">
+          <div class="showcase-panel__inner">
+            <span class="showcase-panel__num">03</span>
+            <h2 class="showcase-panel__title">Video &amp; Photography</h2>
+            <p class="showcase-panel__text">Event coverage, brand content, and short-form social edits — shot and cut in
+              Premiere Pro for clients like TopoDOT and Yesmine Spa.</p>
+          </div>
+        </div>
+
+        <div class="showcase-panel" data-panel="04">
+          <div class="showcase-panel__inner">
+            <span class="showcase-panel__num">04</span>
+            <h2 class="showcase-panel__title">Web &amp; Front-End</h2>
+            <p class="showcase-panel__text">Responsive layouts and interactive detail work in HTML, CSS, and SCSS — the
+              same design eye applied to a screen instead of a page.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-hud" aria-hidden="true">
+        <span class="showcase-hud__count"><span id="showcase-hud-current">01</span><span class="showcase-hud__sep">/</span>04</span>
+        <span class="showcase-hud__bar"><span class="showcase-hud__fill" id="showcase-hud-fill"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="projects-container">
+      <p class="section-label">My Work</p>
+      <h2 class="projects-heading">Projects</h2>
+      <p class="projects-subtitle">A selection of recent work across branding, print, and digital design.</p>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-card" tabindex="0" role="button" aria-label="View Eclipse">
+          <div class="gallery-card__frame gallery-card__frame--light">
+            <img src="images/logo.png" alt="Eclipse logo" class="project-image gallery-card__image">
+          </div>
+          <h3 class="gallery-card__title">Eclipse</h3>
+        </div>
+
+        <div class="gallery-card" tabindex="0" role="button" aria-label="View Yale School of Art">
+          <div class="gallery-card__frame gallery-card__frame--light gallery-card__frame--fill">
+            <img src="images/Yale School of art.png" alt="Yale School of Art logo" class="project-image gallery-card__image">
+          </div>
+          <h3 class="gallery-card__title">Yale School of Art</h3>
+        </div>
+
+        <div class="gallery-card" tabindex="0" role="button" aria-label="View Oak Harbor Musical Festival">
+          <div class="gallery-card__frame gallery-card__frame--light">
+            <img src="images/Logo Music.png" alt="Oak Harbor Musical Festival logo" class="project-image gallery-card__image">
+          </div>
+          <h3 class="gallery-card__title">Oak Harbor Musical Festival</h3>
+        </div>
+
+        <div class="gallery-card" tabindex="0" role="button" aria-label="View Greenwave">
+          <div class="gallery-card__frame gallery-card__frame--mist">
+            <img src="images/logo 1 1.gif" alt="Greenwave logo" class="project-image gallery-card__image">
+          </div>
+          <h3 class="gallery-card__title">Greenwave</h3>
+        </div>
+
+        <div class="gallery-card" tabindex="0" role="button" aria-label="View Kick Off">
+          <div class="gallery-card__frame gallery-card__frame--light">
+            <img src="images/MATE-21.png" alt="Kick Off logo" class="project-image gallery-card__image">
+          </div>
+          <h3 class="gallery-card__title">Kick Off</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true">
+    <div class="gallery-lightbox__backdrop" id="gallery-lightbox-backdrop"></div>
+    <div class="gallery-lightbox__content" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title">
+      <button class="gallery-lightbox__close" id="gallery-lightbox-close" aria-label="Close">&times;</button>
+      <button class="gallery-lightbox__nav gallery-lightbox__nav--prev" id="gallery-lightbox-prev"
+        aria-label="Previous image">&#8592;</button>
+      <button class="gallery-lightbox__nav gallery-lightbox__nav--next" id="gallery-lightbox-next"
+        aria-label="Next image">&#8594;</button>
+      <img src="" alt="" class="gallery-lightbox__image" id="gallery-lightbox-image">
+      <div class="gallery-lightbox__info">
+        <h3 id="gallery-lightbox-title"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Coming Soon modal — shown instead of opening a dead link ===== -->
+  <div class="coming-soon-modal" id="coming-soon-modal" aria-hidden="true">
+    <div class="coming-soon-modal__backdrop" id="coming-soon-backdrop"></div>
+    <div class="coming-soon-modal__content" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+      <button class="coming-soon-modal__close" id="coming-soon-close" aria-label="Close">&times;</button>
+      <span class="coming-soon-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline class="coming-soon-modal__hand" points="12 7 12 12 16 14"></polyline>
+        </svg>
+      </span>
+      <h3 class="coming-soon-modal__title" id="coming-soon-title">Coming Soon</h3>
+      <p class="coming-soon-modal__text">This project is on its way — check back soon.</p>
+    </div>
+  </div>
+
+  <script src="index.js" defer></script>
+</body>
+
+</html>
