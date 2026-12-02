@@ -1,17 +1,17 @@
 /* =====================================================
    OAK HARBOR MUSIC FESTIVAL — styles.css
-   Reescrito: paleta consistente, responsive y animaciones.
+   Rewritten: consistent palette, responsive, and animations.
    ===================================================== */
 
-/* ---------- Variables de diseño ---------- */
+/* ---------- Design variables ---------- */
 :root {
-  /* --- Paleta "Classic Rock / Tour Poster" (negro + rojo sangre + blanco
-     hueso envejecido) — reemplaza la paleta "Golden Hour" anterior en
-     TODO el sitio. Se mantienen los mismos nombres de variable que antes
-     (--color-accent-gold, --color-accent-coral, etc.) para que cada regla
-     que ya las usaba (barras de ecualizador, disco de vinilo, schedule
-     dots, footer heading...) se re-pinte automáticamente sin tocar cada
-     selector uno por uno. --- */
+  /* --- "Classic Rock / Tour Poster" palette (black + blood red + aged
+     bone white) — replaces the previous "Golden Hour" palette across
+     THE WHOLE site. The same variable names are kept as before
+     (--color-accent-gold, --color-accent-coral, etc.) so every rule
+     that already used them (equalizer bars, vinyl record, schedule
+     dots, footer heading...) automatically gets re-painted without
+     touching each selector one by one. --- */
   --color-header: #141110;
   --color-header-dark: #0b0908;
   --color-purple: #1c1512;
@@ -27,6 +27,7 @@
   --color-link-hover: #8a0f14;
   --color-focus: #c9a24b;
 
+  /* --- Additional tokens, now in "aged tour poster" tones --- */
   --color-bg-dark: #0d0d0d;
   --color-bg-dark-alt: #171310;
   --color-bg-card: #1f1a16;
@@ -124,7 +125,7 @@ button {
   font-family: inherit;
 }
 
-/* ---------- Utilidades ---------- */
+/* ---------- Utilities ---------- */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -188,7 +189,7 @@ button {
   background-color: var(--color-link-hover);
 }
 
-/* ---------- Botones interactivos (hover con círculo que crece) ---------- */
+/* ---------- Interactive buttons (hover with a growing circle) ---------- */
 .ihb-btn {
   position: relative;
   overflow: hidden;
@@ -339,7 +340,7 @@ button {
   border: 0;
 }
 
-/* ---------- Header / navegación ---------- */
+/* ---------- Header / navigation ---------- */
 header {
   background-color: var(--color-header);
   padding: 16px 0;
@@ -479,8 +480,33 @@ header nav {
   }
 }
 
-/* ---------- Botón flotante "Portfolio" (todas las páginas) ---------- */
+/* ======================================================
+   FLOATING "PORTFOLIO" BUTTON (all pages)
+   ======================================================
+   This component has its OWN responsive breakpoints, separate from
+   the site's main nav/hamburger/logo breakpoint (which stays at
+   1023px everywhere else in this file). There are 3 states:
+
+   1) DESKTOP (anything wider than 1366px):
+      position: fixed, floating free in the top-left corner of the
+      viewport, independent of the header.
+
+   2) TABLET (481px–1366px — covers every real tablet in portrait AND
+      landscape: iPad Mini 744/1133, iPad 768/1024, Samsung Galaxy Tab
+      800/1280, iPad Air 820/1180, Google Pixel Tablet 834/1112, iPad
+      Pro 11" 834/1194, iPad Pro 12.9"/13" 1024/1366):
+      position: absolute, anchored to <header> (top: 100%), so it
+      always sits right below the header regardless of the header's
+      real height. Requires the <a class="portfolio-back"> element to
+      live INSIDE <header> in the HTML, right after .header-container.
+
+   3) MOBILE (480px and below):
+      same absolute/top:100% behavior as tablet, just tighter spacing
+      (smaller left offset, padding, and font size) to fit small phone
+      screens.
+   ====================================================== */
 .portfolio-back {
+  /* --- Desktop (default) --- */
   position: fixed;
   top: 18px;
   left: 18px;
@@ -520,13 +546,9 @@ header nav {
   flex-shrink: 0;
 }
 
-/* En mobile/tablet el botón vive DENTRO del <header> en el HTML (como
-   hijo directo, justo después de .header-container) y pasa a
-   position: absolute con top: 100% — así siempre queda pegado justo
-   debajo del header real, sea cual sea su altura, en vez de adivinar
-   un número en píxeles. header ya tiene position: sticky, así que sirve
-   de referencia para este position: absolute. */
-@media (max-width: 1023px) {
+/* --- Tablet (portrait + landscape, up through iPad Pro 12.9" at
+   1366px wide) --- */
+@media (max-width: 1366px) {
   .portfolio-back {
     position: absolute;
     top: 100%;
@@ -536,6 +558,7 @@ header nav {
   }
 }
 
+/* --- Mobile (phones, 480px and below) --- */
 @media (max-width: 480px) {
   .portfolio-back {
     left: 14px;
@@ -544,7 +567,7 @@ header nav {
   }
 }
 
-/* Botón hamburguesa (oculto en escritorio) */
+/* ---------- Hamburger button (hidden on desktop) ---------- */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -818,7 +841,7 @@ header nav {
   margin-bottom: 20px;
 }
 
-/* ---------- Footer (en columnas) ---------- */
+/* ---------- Footer (in columns) ---------- */
 .footer-section {
   background-color: var(--color-header);
   padding: 56px 20px 0;
@@ -906,7 +929,7 @@ header nav {
   transform: translateY(-3px);
 }
 
-/* ---------- "Coming Soon" en el footer (links, redes, mapa) ---------- */
+/* ---------- "Coming Soon" in the footer (links, social, map) ---------- */
 .footer-link-coming-soon {
   display: inline-flex;
   align-items: center;
@@ -962,7 +985,7 @@ header nav {
   opacity: 0.75;
 }
 
-/* ---------- Contenedor general de secciones ---------- */
+/* ---------- Overall section container ---------- */
 section,
 header,
 footer {
@@ -970,7 +993,13 @@ footer {
   margin: 0 auto;
 }
 
-/* ---------- Responsive ---------- */
+/* ======================================================
+   MAIN SITE RESPONSIVE BREAKPOINTS (nav / hamburger / logo)
+   These are SEPARATE from the .portfolio-back breakpoints above.
+   - Desktop: 1024px and up (no media query, base styles)
+   - Tablet: 768px–1023px
+   - Mobile: 767px and below (480px block below is a fine-tune pass)
+   ====================================================== */
 @media (max-width: 1023px) {
   .logo {
     width: 86px;
@@ -1115,7 +1144,7 @@ footer {
 }
 
 /* =====================================================
-   Página "2026 Sponsors" (sponsors.html)
+   "2026 Sponsors" page (sponsors.html)
    ===================================================== */
 .page-hero {
   position: relative;
@@ -1221,7 +1250,7 @@ footer {
   }
 }
 
-/* ---------- Barras de ecualizador ---------- */
+/* ---------- Equalizer bars ---------- */
 .eq-bars {
   width: 112px;
   height: 36px;
@@ -1419,7 +1448,7 @@ footer {
 }
 
 /* =====================================================
-   Página "About Us" (about.html)
+   "About Us" page (about.html)
    ===================================================== */
 .section-title {
   text-align: center;
@@ -1614,7 +1643,7 @@ footer {
   }
 }
 
-/* ---------- Camping: tickets de precio (flip al hacer click) ---------- */
+/* ---------- Camping: price tickets (flip on click) ---------- */
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1839,7 +1868,7 @@ footer {
   }
 }
 
-/* ---------- Scholarships: tarjetas que giran para ver a los ganadores ---------- */
+/* ---------- Scholarships: flip cards showing winners ---------- */
 .schol-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2054,7 +2083,7 @@ footer {
   }
 }
 
-/* ---------- Camping: "Good to Know" en tarjetas con ícono ---------- */
+/* ---------- Camping: "Good to Know" icon cards ---------- */
 .camp-facts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 210px));
@@ -2116,7 +2145,7 @@ footer {
   }
 }
 
-/* ---------- Volunteer: "Open Roles" en tarjetas apiladas al hacer scroll ---------- */
+/* ---------- Volunteer: "Open Roles" scroll-stacked cards ---------- */
 .stack-cards {
   max-width: 720px;
   margin: 0 auto 60px;
@@ -2241,7 +2270,8 @@ footer {
 }
 
 /* =====================================================
-   Páginas de contenido nuevas
+   New content pages (camping.html, volunteer.html,
+   scholarships.html)
    ===================================================== */
 .content-section {
   padding: 64px 20px;
@@ -2284,7 +2314,7 @@ footer {
   text-align: left;
 }
 
-/* ---------- Accesibilidad: respeta "reducir movimiento" ---------- */
+/* ---------- Accessibility: respects "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
