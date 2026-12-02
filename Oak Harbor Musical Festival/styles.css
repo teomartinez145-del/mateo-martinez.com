@@ -374,6 +374,13 @@ header.is-scrolled {
   transform: scale(1.06) rotate(-2deg);
 }
 
+/* Wrapper around the header logo so the new "link to home" <a> doesn't
+   add extra inline spacing or break the header's flex layout */
+.logo-link {
+  display: inline-flex;
+  line-height: 0;
+}
+
 header nav {
   display: contents;
 }
@@ -1380,6 +1387,16 @@ footer {
 .sponsor-card:hover p,
 .sponsor-card:focus-within p {
   color: var(--color-purple-dark);
+}
+
+/* Peoples Bank logo is white artwork — on the white .sponsor-card
+   background it was invisible, so this gives just that one card's
+   image a gold backing. Scoped by [alt] so no other sponsor is
+   affected. */
+.sponsor-card img[alt="Peoples Bank"] {
+  background-color: var(--color-accent-gold);
+  border-radius: var(--radius-sm);
+  padding: 14px;
 }
 
 .sponsor-grid--featured {
