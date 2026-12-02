@@ -1,17 +1,17 @@
 /* =====================================================
    OAK HARBOR MUSIC FESTIVAL — styles.css
-   Rewritten: consistent palette, responsive, and animations.
+   Reescrito: paleta consistente, responsive y animaciones.
    ===================================================== */
 
-/* ---------- Design variables ---------- */
+/* ---------- Variables de diseño ---------- */
 :root {
-  /* --- "Classic Rock / Tour Poster" palette (black + blood red + aged
-     bone white) — replaces the previous "Golden Hour" palette across
-     THE WHOLE site. The same variable names are kept as before
-     (--color-accent-gold, --color-accent-coral, etc.) so every rule
-     that already used them (equalizer bars, vinyl record, schedule
-     dots, footer heading...) automatically gets re-painted without
-     touching each selector one by one. --- */
+  /* --- Paleta "Classic Rock / Tour Poster" (negro + rojo sangre + blanco
+     hueso envejecido) — reemplaza la paleta "Golden Hour" anterior en
+     TODO el sitio. Se mantienen los mismos nombres de variable que antes
+     (--color-accent-gold, --color-accent-coral, etc.) para que cada regla
+     que ya las usaba (barras de ecualizador, disco de vinilo, schedule
+     dots, footer heading...) se re-pinte automáticamente sin tocar cada
+     selector uno por uno. --- */
   --color-header: #141110;
   --color-header-dark: #0b0908;
   --color-purple: #1c1512;
@@ -27,9 +27,6 @@
   --color-link-hover: #8a0f14;
   --color-focus: #c9a24b;
 
-  /* --- Additional tokens, now in "aged tour poster" tones: very dark
-     black/brown background, bone-colored paper for light sections, and
-     aged brass/gold + blood red as the two accents. --- */
   --color-bg-dark: #0d0d0d;
   --color-bg-dark-alt: #171310;
   --color-bg-card: #1f1a16;
@@ -41,10 +38,6 @@
   --color-accent-gold-light: #d9bd74;
   --color-accent-coral: #b31217;
 
-  /* More angular corners (previously 6/12/24px) — a concert poster is
-     rectangular and sharp, not an app with rounded bubbles. The
-     .ihb-btn buttons keep their own separate pill border-radius, so
-     this only affects cards, inputs, and other blocks. */
   --radius-sm: 3px;
   --radius-md: 6px;
   --radius-lg: 14px;
@@ -74,13 +67,9 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--color-text-body);
-  overflow-x: hidden; /* avoids horizontal scroll from layout glitches */
+  overflow-x: hidden;
 }
 
-/* Grain texture + dark vignette in the corners across the whole site —
-   together they give the feeling of an aged tour poster seen under
-   stage lighting, instead of a perfectly flat screen. Both layers are
-   purely decorative (pointer-events: none). */
 body::before {
   content: "";
   position: fixed;
@@ -112,8 +101,6 @@ body::after {
   }
 }
 
-/* Guitar-pick shaped cursor on everything clickable — a detail meant
-   for a rock fan instead of the generic arrow cursor. */
 a,
 button,
 .btn,
@@ -137,7 +124,7 @@ button {
   font-family: inherit;
 }
 
-/* ---------- Utilities ---------- */
+/* ---------- Utilidades ---------- */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -201,16 +188,12 @@ button {
   background-color: var(--color-link-hover);
 }
 
-/* ---------- Interactive buttons (hover with a growing circle) ---------- */
-/* Adapted from the "interactive hover button" concept: the text slides
-   and fades out while a dot grows to cover the whole button, revealing
-   the text + arrow on top. Done in pure CSS (no React, Tailwind, or
-   libraries), reusing the same btn-primary/btn-secondary. */
+/* ---------- Botones interactivos (hover con círculo que crece) ---------- */
 .ihb-btn {
   position: relative;
   overflow: hidden;
   border-radius: 999px;
-  padding: 12px 26px 12px 34px; /* a bit more room on the left for the little dot */
+  padding: 12px 26px 12px 34px;
   --ihb-fill: var(--color-focus);
   --ihb-fill-text: var(--color-purple-dark);
 }
@@ -284,8 +267,6 @@ button {
   border-radius: 999px;
 }
 
-/* "Jolt" on hover — a quick shake instead of just lifting up, like a
-   burst of concert energy rather than an app-style hover. */
 @keyframes rock-jolt {
   0%,
   100% {
@@ -324,7 +305,6 @@ button {
   }
 }
 
-/* Fade-in-on-scroll animation */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -336,8 +316,6 @@ button {
   transform: translateY(0);
 }
 
-/* Same as .reveal, but for what appears right after the hero's
-   typewriter effect (not scroll-dependent). */
 .hero-fade {
   opacity: 0;
   transform: translateY(20px);
@@ -349,8 +327,6 @@ button {
   transform: translateY(0);
 }
 
-/* Screen-reader only: the real, full title text, while the visible
-   version is typed out with JS. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -363,7 +339,7 @@ button {
   border: 0;
 }
 
-/* ---------- Header / navigation ---------- */
+/* ---------- Header / navegación ---------- */
 header {
   background-color: var(--color-header);
   padding: 16px 0;
@@ -397,32 +373,17 @@ header.is-scrolled {
   transform: scale(1.06) rotate(-2deg);
 }
 
-/* <nav> is just a semantic wrapper with no styling of its own — with
-   display: contents it "disappears" its own box and lets #primary-nav
-   act as the direct flex child of .header-container. This matters on
-   mobile/tablet: once the menu becomes position: fixed (further down),
-   a normal <nav> would still take up an empty slot in the header's flex
-   layout, and the hamburger button ended up pushed toward the center
-   instead of flush against the right corner. With display: contents
-   that empty slot disappears and only 2 real elements remain (logo +
-   button), so justify-content: space-between correctly sends them to
-   each corner. */
 header nav {
   display: contents;
 }
 
 #primary-nav {
-  position: relative; /* reference point for the sliding highlight */
+  position: relative;
   list-style-type: none;
   display: flex;
   gap: 20px;
 }
 
-/* "Pill" that slides behind the active/hovered link (inspired by the
-   motion-navigation-menu component, adapted without React/Framer
-   Motion). It's just another <li> in the list (not a separate element)
-   so it stays in the SAME stacking layer as the other links: that way
-   it never ends up hidden behind the mobile menu panel. */
 .nav-highlight {
   position: absolute;
   left: 0;
@@ -454,19 +415,12 @@ header nav {
   transition: color var(--transition-fast);
 }
 
-/* Marks which page you're on within the menu */
 #primary-nav li a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 /* ---------- "Coming Soon" nav items & buttons ---------- */
-/* Shared treatment for pages/actions that aren't live yet — a header
-   link (Volunteer, About Us) or a CTA button (Donate, Read More) that
-   looks like the rest of the UI but isn't clickable, tagged with the
-   same pulsing "Soon" badge wherever it shows up on the site. Lives
-   here (not in a per-page stylesheet) so every page that shares
-   styles.css gets the identical treatment. */
 .nav-coming-soon,
 .btn-coming-soon {
   cursor: default;
@@ -525,12 +479,7 @@ header nav {
   }
 }
 
-/* ---------- Floating "Portfolio" button (all pages) ---------- */
-/* On desktop it lives outside .header-container (position: fixed, on
-   top of everything) so it doesn't compete with the logo or the nav —
-   it's an exit link to Mateo's portfolio homepage, not part of the
-   festival site's own navigation. Same visual language (gold + black)
-   as the rest of the site so it doesn't feel bolted on. */
+/* ---------- Botón flotante "Portfolio" (todas las páginas) ---------- */
 .portfolio-back {
   position: fixed;
   top: 18px;
@@ -559,8 +508,6 @@ header nav {
   box-shadow: var(--shadow-card);
 }
 
-/* Added by script.js on scroll down — slides it up and fades it out;
-   pointer-events:none keeps it from being clickable while invisible. */
 .portfolio-back.is-hidden {
   transform: translateY(-140%);
   opacity: 0;
@@ -573,22 +520,18 @@ header nav {
   flex-shrink: 0;
 }
 
-/* On mobile/tablet the button now lives INSIDE <header> in the HTML
-   (see index1.html/camping.html/etc. — it needs to be a child of
-   <header>, right after .header-container) and switches to position:
-   absolute with top: 100% — that way it always sits right below the
-   real header, no matter its actual height, instead of guessing a
-   fixed pixel number that drifts out of alignment every time the logo
-   changes size (it used to use top:112px/96px "by eye" and stopped
-   being enough once the logo got bigger). header already has
-   position: sticky, so it works as the reference container for this
-   position: absolute. */
+/* En mobile/tablet el botón vive DENTRO del <header> en el HTML (como
+   hijo directo, justo después de .header-container) y pasa a
+   position: absolute con top: 100% — así siempre queda pegado justo
+   debajo del header real, sea cual sea su altura, en vez de adivinar
+   un número en píxeles. header ya tiene position: sticky, así que sirve
+   de referencia para este position: absolute. */
 @media (max-width: 1023px) {
   .portfolio-back {
     position: absolute;
     top: 100%;
-    margin-top: 10px;
     left: 20px;
+    margin-top: 10px;
     z-index: 80;
   }
 }
@@ -601,7 +544,7 @@ header nav {
   }
 }
 
-/* Hamburger button (hidden on desktop) */
+/* Botón hamburguesa (oculto en escritorio) */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -682,10 +625,9 @@ header nav {
   font-size: clamp(2.4rem, 7vw, 5.625rem);
   line-height: 1.1;
   margin-bottom: 28px;
-  min-height: calc(clamp(2.4rem, 7vw, 5.625rem) * 1.1 * 2); /* reserves 2 lines so the layout doesn't jump while it types out */
+  min-height: calc(clamp(2.4rem, 7vw, 5.625rem) * 1.1 * 2);
 }
 
-/* Blinking typewriter cursor */
 .typewriter::after {
   content: "";
   display: inline-block;
@@ -724,19 +666,12 @@ header nav {
   transform: translateY(0);
 }
 
-/* With enough specificity to beat the resting-state transform above, so
-   the button still responds to hover once it has already appeared. */
 .hero-cta.in-view:hover,
 .hero-cta.in-view:focus-visible {
   transform: translateY(-3px);
 }
 
 /* ---------- Icon section ---------- */
-/* The purple background spans the full width of the screen; the
-   "padding-inline" with max() avoids white bands on the sides on large
-   screens. The columns use "auto" (not 1fr) and justify-content:center
-   so the 4 cards stay grouped and centered, instead of stretched edge
-   to edge of the container. */
 .icon-section {
   background-color: var(--color-purple);
   padding: 60px 20px;
@@ -883,7 +818,7 @@ header nav {
   margin-bottom: 20px;
 }
 
-/* ---------- Footer (in columns) ---------- */
+/* ---------- Footer (en columnas) ---------- */
 .footer-section {
   background-color: var(--color-header);
   padding: 56px 20px 0;
@@ -971,10 +906,7 @@ header nav {
   transform: translateY(-3px);
 }
 
-/* ---------- "Coming Soon" in the footer (links, social, map) ---------- */
-/* Same visual language as .nav-coming-soon/.btn-coming-soon (reduced
-   opacity + .coming-soon-badge with its pulse), adapted to the footer's
-   own size and layout. */
+/* ---------- "Coming Soon" en el footer (links, redes, mapa) ---------- */
 .footer-link-coming-soon {
   display: inline-flex;
   align-items: center;
@@ -1030,7 +962,7 @@ header nav {
   opacity: 0.75;
 }
 
-/* ---------- Overall section container (same width as the original) ---------- */
+/* ---------- Contenedor general de secciones ---------- */
 section,
 header,
 footer {
@@ -1046,8 +978,7 @@ footer {
 
   .nav-toggle {
     display: flex;
-    margin-left: auto; /* extra backup: forces the right corner even if
-                           some old browser doesn't support display: contents */
+    margin-left: auto;
   }
 
   #primary-nav {
@@ -1075,11 +1006,6 @@ footer {
     font-size: 20px;
   }
 
-  /* Each link enters with a small slide + staggered fade when the panel
-     opens, instead of all appearing at once — same transition-delay
-     per-nth-child pattern already used by .icon-card above.
-     .nav-highlight (the decorative pill, with no text) is excluded so
-     it doesn't interfere with its own hover/active transition. */
   #primary-nav li:not(.nav-highlight) {
     opacity: 0;
     transform: translateX(18px);
@@ -1189,13 +1115,8 @@ footer {
 }
 
 /* =====================================================
-   "2026 Sponsors" page (sponsors.html)
+   Página "2026 Sponsors" (sponsors.html)
    ===================================================== */
-
-/* Title banner — same idea as the big homepage hero (background image
-   + dark gradient), but more compact, for the site's inner pages. This
-   way each page's banner feels like a direct extension of the homepage
-   hero instead of a separate block of color. */
 .page-hero {
   position: relative;
   overflow: visible;
@@ -1222,10 +1143,6 @@ footer {
   padding: 120px 20px 64px;
 }
 
-/* Tour-poster style title: a hard, stepped shadow (red + black) instead
-   of a soft glow — more "screen-printed on paper" than "on a screen".
-   When the page loads, the title "turns on" with a neon/marquee-sign
-   style flicker, just once (doesn't repeat or feel dizzying). */
 .page-hero h1 {
   font-family: var(--font-display);
   font-weight: 400;
@@ -1274,8 +1191,6 @@ footer {
   color: var(--color-text-muted);
 }
 
-/* Decorative vinyl record marking the transition from the banner into
-   the content — a musical motif repeated across every inner page. */
 .page-hero::after {
   content: "";
   position: absolute;
@@ -1306,10 +1221,7 @@ footer {
   }
 }
 
-/* ---------- Equalizer bars (musical accent, a single div) ---------- */
-/* Simulates a 5-bar audio visualizer by animating the height of 5
-   background layers — no extra spans or JS needed. Used in the
-   homepage hero and in every inner page's page-hero. */
+/* ---------- Barras de ecualizador ---------- */
 .eq-bars {
   width: 112px;
   height: 36px;
@@ -1348,8 +1260,6 @@ footer {
   }
 }
 
-/* Each sponsor tier is its own section; alternating backgrounds make
-   them read as separate blocks, same as info-section/support-section. */
 .sponsor-section {
   background-color: var(--color-info-bg);
   padding: 56px 20px;
@@ -1363,9 +1273,6 @@ footer {
   color: var(--color-white);
 }
 
-/* Inside the dark section, the cards also switch to a dark "card" look
-   (same as schedule-card / involved-card on the homepage) instead of
-   staying white cards on a dark background. */
 .sponsor-section--alt .sponsor-card {
   background-color: var(--color-bg-card);
 }
@@ -1395,8 +1302,6 @@ footer {
   margin-bottom: 36px;
 }
 
-/* Same as the homepage icon section: naturally sized columns, grouped
-   and centered (not stretched edge to edge). */
 .sponsor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 200px));
@@ -1448,7 +1353,6 @@ footer {
   color: var(--color-purple-dark);
 }
 
-/* Title sponsor: the largest, most important card, with an accent border. */
 .sponsor-grid--featured {
   grid-template-columns: minmax(220px, 320px);
 }
@@ -1468,7 +1372,6 @@ footer {
   letter-spacing: 0.04em;
 }
 
-/* Banner sponsors: a simple list shown as centered "chips". */
 .banner-sponsors-section {
   background-color: var(--color-white);
   padding: 56px 20px 64px;
@@ -1516,11 +1419,8 @@ footer {
 }
 
 /* =====================================================
-   "About Us" page (about.html)
+   Página "About Us" (about.html)
    ===================================================== */
-
-/* Reusable section title (same look as sponsor-section-title, with a
-   generic name so it can be used on any inner page). */
 .section-title {
   text-align: center;
   font-family: var(--font-body);
@@ -1532,7 +1432,6 @@ footer {
   margin-bottom: 36px;
 }
 
-/* Map + address, side by side like the homepage's info-cards. */
 .location-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1563,8 +1462,6 @@ footer {
   margin-bottom: 24px;
 }
 
-/* Team: centered cards, naturally sized (same pattern as
-   sponsor-grid/icon-section: grouped, not stretched). */
 .team-section {
   background-color: var(--color-info-bg);
   padding: 64px 20px;
@@ -1631,7 +1528,6 @@ footer {
   color: var(--color-text-body);
 }
 
-/* Contact form */
 .contact-section {
   background-color: var(--color-white);
   padding: 64px 20px 80px;
@@ -1681,7 +1577,6 @@ footer {
   align-self: flex-start;
 }
 
-/* Message confirming the form submission (see script.js) */
 .form-confirmation {
   margin-top: 18px;
   padding: 12px 16px;
@@ -1719,12 +1614,7 @@ footer {
   }
 }
 
-/* ---------- Camping: price tickets (flip on click) ---------- */
-/* Its own component (not .team-card, which is shared with about.html)
-   — each card is a physical "ticket": the front shows only an icon of
-   what's being sold, and clicking it flips it in 3D to reveal the full
-   price on the back. Same colors/tokens as the rest of the site, no new
-   colors or changed information. */
+/* ---------- Camping: tickets de precio (flip al hacer click) ---------- */
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1897,9 +1787,6 @@ footer {
   opacity: 0.85;
 }
 
-/* "Punched ticket" notches — these live on .ticket (not .ticket-inner),
-   so they stay fixed and don't rotate with the flip: they show on both
-   faces, like a real physical ticket. */
 .ticket::before,
 .ticket::after {
   content: "";
@@ -1952,15 +1839,7 @@ footer {
   }
 }
 
-/* ---------- Scholarships: cards that flip to show winners ---------- */
-/* Same 3D mechanism as .ticket (camping.html): the front shows the
-   scholarship name, who it honors, and a short description; clicking it
-   flips it and the back shows the full list of winners by year (data
-   comes from scholarships.js). The pattern is reused instead of
-   inventing a new one so the whole site feels like one family of
-   components — the same visual language already used by the price
-   tickets, instead of bringing in a generic card style from another
-   page. */
+/* ---------- Scholarships: tarjetas que giran para ver a los ganadores ---------- */
 .schol-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2175,11 +2054,7 @@ footer {
   }
 }
 
-/* ---------- Camping: "Good to Know" icon cards ---------- */
-/* Replaces the .banner-sponsors-list chips in this section — same
-   visual language as .ticket-icon/.pricing-icon above, so the page
-   feels finished and connected instead of a loose list of text. Same
-   data, same colors. */
+/* ---------- Camping: "Good to Know" en tarjetas con ícono ---------- */
 .camp-facts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 210px));
@@ -2241,14 +2116,7 @@ footer {
   }
 }
 
-/* ---------- Volunteer: "Open Roles" as scroll-stacked cards ---------- */
-/* 100% HTML/CSS/JS reimplementation of a "stacking cards" component
-   that originally came from React + Next.js + Tailwind + shadcn +
-   motion/react (Framer Motion). This site is pure HTML/CSS/JS (no
-   frameworks or build tools), so instead of installing that stack, the
-   same visual effect was recreated with position: sticky plus a bit of
-   native JS that calculates scroll progress and shrinks each card as
-   the next one covers it. See volunteer.js. */
+/* ---------- Volunteer: "Open Roles" en tarjetas apiladas al hacer scroll ---------- */
 .stack-cards {
   max-width: 720px;
   margin: 0 auto 60px;
@@ -2358,8 +2226,6 @@ footer {
   }
 }
 
-/* With no JS, or with "reduce motion" on: no sticky, no shrinking, just
-   a normal vertical list of full-size cards. */
 @media (prefers-reduced-motion: reduce) {
   .stack-card-wrap {
     position: static;
@@ -2375,11 +2241,7 @@ footer {
 }
 
 /* =====================================================
-   New content pages (camping.html, volunteer.html,
-   scholarships.html) — reuse the existing .page-hero,
-   .section-title, .team-grid/.team-card and
-   .banner-sponsors-list, plus these generic text-section
-   wrappers.
+   Páginas de contenido nuevas
    ===================================================== */
 .content-section {
   padding: 64px 20px;
@@ -2422,7 +2284,7 @@ footer {
   text-align: left;
 }
 
-/* ---------- Accessibility: respects "reduce motion" ---------- */
+/* ---------- Accesibilidad: respeta "reducir movimiento" ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
