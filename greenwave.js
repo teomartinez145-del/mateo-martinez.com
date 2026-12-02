@@ -36,24 +36,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ===================================================================
      02 · MISSING-VIDEO MESSAGE
-     Hides the player and shows "Video coming soon" if the file is missing.
+     Shows "Video coming soon" ONLY when the video file really isn't
+     there. It asks the server for the file (fetch HEAD): a 404 means
+     missing. It no longer guesses from the player's loading state —
+     phones (iPhone / Android) load videos lazily, and that guess made
+     mobile show "coming soon" even when the file was fine.
      =================================================================== */
   document.querySelectorAll('.gw-video__player').forEach((video) => {
+    const msg = video.parentElement.querySelector('.gw-video__missing');
+    const sources = Array.from(video.querySelectorAll('source'));
+    let shown = false;
     const showMissing = () => {
+      if (shown) return;
+      shown = true;
       video.hidden = true;
-      const msg = video.parentElement.querySelector('.gw-video__missing');
       if (msg) msg.hidden = false;
     };
-    const source = video.querySelector('source');
-    if (source) source.addEventListener('error', showMissing, { once: true });
-    video.addEventListener('error', showMissing, { once: true });
 
-    // the source may already have failed before the listeners above existed
-    const checkNow = () => {
-      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showMissing();
-    };
-    checkNow();
-    window.addEventListener('load', () => setTimeout(checkNow, 300), { once: true });
+    // 1) the browser tried the last <source> and the file failed to load
+    const lastSource = sources[sources.length - 1];
+    if (lastSource) lastSource.addEventListener('error', showMissing, { once: true });
+
+    // 2) double-check with the server: is the file actually there?
+    const src = (lastSource && lastSource.getAttribute('src')) || video.getAttribute('src');
+    if (src && window.fetch && location.protocol.startsWith('http')) {
+      fetch(src, { method: 'HEAD', cache: 'no-store' })
+        .then((res) => { if (res.status === 404) showMissing(); })
+        .catch(() => { /* offline or blocked: leave the player as it is */ });
+    }
   });
 
 
