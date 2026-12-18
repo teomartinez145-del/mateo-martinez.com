@@ -14,12 +14,214 @@
 
 <body>
 
-  <a class="corner-link" href="about.html">About&nbsp;Me &rarr;</a>
+  <a class="corner-link" href="#projects">Projects &darr;</a>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1 class="sr-only">Mateo Martinez</h1>
-      <img class="hero-logo-video" src="images/mateo logo.gif" alt="" aria-hidden="true">
+  <!-- ===== Intro — who I am (replaces the name GIF). Fills the first
+       screen: giant name across the full width, then photo / bio /
+       current work / links in a row. Responsive: see style.css "Intro". ===== -->
+  <section class="intro" id="home">
+    <div class="intro__inner">
+      <p class="intro__eyebrow intro__anim">
+        <span class="intro__dot" aria-hidden="true"></span>
+        Graphic Designer &amp; Videographer &nbsp;·&nbsp; Orlando, FL
+      </p>
+
+      <h1 class="intro__name">
+        <span class="intro__line intro__anim">Mateo</span>
+        <span class="intro__line intro__line--accent intro__anim">Martinez</span>
+      </h1>
+
+      <div class="intro__grid">
+        <div class="intro__photo intro__anim">
+          <img src="images/mateo logo porfolio.png" alt="Mateo Martinez" class="intro__img">
+        </div>
+
+        <div class="intro__col intro__anim">
+          <span class="intro__label">What I Do</span>
+          <p class="intro__bio">
+            Graphic designer specializing in brand identity, with hands-on experience in print production, social
+            media content, and responsive digital design. Proficient in Adobe Creative Cloud, Figma, photography,
+            and front-end fundamentals including HTML, CSS, and SCSS.
+          </p>
+        </div>
+
+        <div class="intro__col intro__col--links intro__anim">
+          <span class="intro__label">Contact</span>
+          <a class="intro__link" href="mailto:mateo@mateo-martinez.com">mateo@mateo-martinez.com</a>
+          <a class="intro__link" href="https://www.instagram.com/mateomartinez0526?cnvx=enhicXRvM3p6Zmw5&amp;utm_source=qr" target="_blank" rel="noopener">Instagram &#8599;</a>
+          <a class="intro__link" href="https://www.linkedin.com/in/mateo-martinez-99315828b/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <div class="intro__ctas">
+            <a class="intro__btn intro__btn--solid" href="#projects">View projects &darr;</a>
+            <a class="intro__btn" href="#about">About me &darr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ABOUT — everything from the old About page, now on the
+       homepage (one-page site). Organized in three blocks:
+         1. Education & Skills
+         2. Experience
+         3. Achievements & Languages
+       Cards fade in on scroll (index.js · 4).
+       ===================================================== -->
+  <section class="about about--home" id="about">
+    <div class="about-container">
+
+      <p class="about-kicker reveal-card">About me</p>
+
+      <!-- ----- 1. Education & Skills ----- -->
+      <h2 class="about-section-title about-section-title--first reveal-card">Education &amp; Skills</h2>
+      <div class="about-highlights">
+        <div class="about-card about-card--education reveal-card">
+          <span class="about-card__label">Education</span>
+          <div class="about-edu-list">
+            <div class="about-edu-item">
+              <h4 class="about-edu-role">Associate in Science — Interactive Design</h4>
+              <p class="about-edu-meta">Valencia College, Orlando, FL &nbsp;•&nbsp; Expected Dec 2026</p>
+            </div>
+            <div class="about-edu-item">
+              <h4 class="about-edu-role">Technical Certificate — Interactive Design Production</h4>
+              <p class="about-edu-meta">Valencia College, Orlando, FL &nbsp;•&nbsp; April 2025</p>
+            </div>
+            <div class="about-edu-item">
+              <h4 class="about-edu-role">Technical Certificate — Interactive Design Support</h4>
+              <p class="about-edu-meta">Valencia College, Orlando, FL &nbsp;•&nbsp; December 2024</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-card about-card--skills reveal-card">
+          <span class="about-card__label">Technical Skills</span>
+          <div class="about-tech">
+            <div class="about-tech-group">
+              <h3 class="about-tech-title">Design &amp; Creative Software</h3>
+              <ul class="about-tech-list">
+                <li>Adobe Illustrator</li>
+                <li>Adobe InDesign</li>
+                <li>Adobe Photoshop</li>
+                <li>Adobe Premiere Pro</li>
+                <li>Adobe After Effects</li>
+                <li>Adobe Lightroom</li>
+                <li>Figma</li>
+              </ul>
+            </div>
+            <div class="about-tech-group">
+              <h3 class="about-tech-title">Front-End Development</h3>
+              <ul class="about-tech-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>SCSS</li>
+              </ul>
+            </div>
+            <div class="about-tech-group">
+              <h3 class="about-tech-title">Photography &amp; Content Creation</h3>
+              <ul class="about-tech-list">
+                <li>Brand photography</li>
+                <li>Product photography</li>
+                <li>Event documentation</li>
+                <li>Social media content production</li>
+              </ul>
+            </div>
+            <div class="about-tech-group">
+              <h3 class="about-tech-title">Professional Skills</h3>
+              <ul class="about-tech-list">
+                <li>Client communication</li>
+                <li>Project management</li>
+                <li>Print production</li>
+                <li>Brand identity development</li>
+                <li>Video editing</li>
+                <li>Visual storytelling</li>
+              </ul>
+            </div>
+            <div class="about-tech-group">
+              <h3 class="about-tech-title">Optional Tools</h3>
+              <ul class="about-tech-list">
+                <li>Microsoft PowerPoint</li>
+                <li>Microsoft Word</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ----- 2. Experience ----- -->
+      <h2 class="about-section-title reveal-card">Experience</h2>
+      <div class="about-experience-grid">
+        <div class="about-card about-card--job reveal-card">
+          <h3 class="about-job-role">Videographer Staff</h3>
+          <p class="about-job-company">TopoDOT / TUC25 - TUC26</p>
+          <p class="about-job-meta">Orlando, Florida &nbsp;•&nbsp; May 2025 - June 2025 / May 2026 - June 2026</p>
+          <ul class="about-job-list">
+            <li>Captured event video coverage for TUC25, documenting key moments, attendees, and on-site activity in
+              a professional conference setting.</li>
+            <li>Edited footage into polished video deliverables using Adobe Premiere Pro for post-event and
+              promotional use.</li>
+            <li>Worked efficiently under event timelines to ensure organized capture and timely delivery.</li>
+          </ul>
+        </div>
+
+        <div class="about-card about-card--job reveal-card">
+          <h3 class="about-job-role">Freelance Videographer</h3>
+          <p class="about-job-company">Yesmine Spa</p>
+          <p class="about-job-meta">Orlando, Florida &nbsp;•&nbsp; December 2025 - Present</p>
+          <ul class="about-job-list">
+            <li>Produced and edited short-form video content for the client's social media platforms.</li>
+            <li>Collaborated with the client to capture promotional footage aligned with the brand's visual
+              identity.</li>
+            <li>Delivered polished digital video assets optimized for online engagement and marketing use.</li>
+          </ul>
+        </div>
+
+        <div class="about-card about-card--job reveal-card">
+          <h3 class="about-job-role">Graphic Designer &amp; Print Production</h3>
+          <p class="about-job-company">Maprintex</p>
+          <p class="about-job-meta">Kissimmee, Florida &nbsp;•&nbsp; March 2025 - Present</p>
+          <ul class="about-job-list">
+            <li>Design custom t-shirts, logo identities, and branded assets tailored to each client's goals and
+              audience.</li>
+            <li>Handle the full creative process, including client communication, concept development, production,
+              and final delivery.</li>
+            <li>Prepare and produce direct-to-film prints for custom apparel and visual content.</li>
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- ----- 3. Achievements & Languages ----- -->
+      <h2 class="about-section-title reveal-card">Achievements &amp; Languages</h2>
+      <div class="about-footer-grid about-footer-grid--2 about-footer-grid--flush">
+        <div class="about-card about-card--achievements reveal-card">
+          <span class="about-card__label">Achievements</span>
+          <ul class="about-achv-list">
+            <li>Delivered custom DTF apparel and brand identity projects for clients at Maprintex, from concept to
+              final product.</li>
+            <li>Experience creating video content for both live events and client social media campaigns.</li>
+            <li>Skilled in branding, photography, print design, and responsive web design fundamentals.</li>
+          </ul>
+        </div>
+
+        <div class="about-card about-card--languages reveal-card">
+          <span class="about-card__label">Languages</span>
+          <div class="about-lang-item">
+            <div class="about-lang-row">
+              <span>Spanish</span>
+              <span>Native</span>
+            </div>
+            <div class="about-lang-bar"><span class="about-lang-fill" style="--fill: 100%"></span></div>
+          </div>
+          <div class="about-lang-item">
+            <div class="about-lang-row">
+              <span>English</span>
+              <span>Intermediate</span>
+            </div>
+            <div class="about-lang-bar"><span class="about-lang-fill" style="--fill: 65%"></span></div>
+          </div>
+        </div>
+      </div>
+
+
     </div>
   </section>
 
@@ -112,6 +314,19 @@
           </div>
           <h3 class="gallery-card__title">Kick Off</h3>
         </div>
+
+        <!-- TUC — video project with two YouTube videos. Click opens the player
+             with a TUC25 / TUC26 switch. The cover is TUC25's YouTube thumbnail.
+             data-videos = "Name|YouTube embed link, Name|YouTube embed link"
+             (a local .mp4 path also works here) -->
+        <div class="gallery-card" tabindex="0" role="button" aria-label="Watch TUC25 and TUC26 videos"
+          data-videos="TUC25|https://www.youtube.com/embed/hiWtqLTyciY, TUC26|https://www.youtube.com/embed/75ZTbLA8vJk">
+          <div class="gallery-card__frame gallery-card__frame--cover">
+            <img src="https://i.ytimg.com/vi/hiWtqLTyciY/hqdefault.jpg" alt="TUC video" class="project-image gallery-card__image">
+            <span class="gallery-card__play" aria-hidden="true"></span>
+          </div>
+          <h3 class="gallery-card__title">TUC</h3>
+        </div>
       </div>
     </div>
   </section>
@@ -144,6 +359,20 @@
       </span>
       <h3 class="coming-soon-modal__title" id="coming-soon-title">Coming Soon</h3>
       <p class="coming-soon-modal__text">This project is on its way — check back soon.</p>
+    </div>
+  </div>
+
+  <!-- ===== Video modal — plays video projects (TUC) ===== -->
+  <div class="video-modal" id="video-modal" aria-hidden="true">
+    <div class="video-modal__backdrop" id="video-modal-backdrop"></div>
+    <div class="video-modal__content" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <button class="video-modal__close" id="video-modal-close" aria-label="Close">&times;</button>
+      <div class="video-modal__head">
+        <h3 class="video-modal__title" id="video-modal-title"></h3>
+        <div class="video-modal__tabs" id="video-modal-tabs" role="tablist" aria-label="Choose a video"></div>
+      </div>
+      <!-- the player (YouTube iframe or <video>) is put here by index.js -->
+      <div class="video-modal__screen" id="video-modal-screen"></div>
     </div>
   </div>
 

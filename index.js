@@ -75,6 +75,118 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
+  // Video modal — video projects (cards with data-videos, like TUC).
+  // One or more videos: "TUC25|images/TUC25.mp4, TUC26|images/TUC26.mp4".
+  // With 2+ videos the modal shows a button for each one to switch.
+  function parseVideos(value) {
+    return value.split(',').map((part) => {
+      const [name, src] = part.split('|').map((s) => s.trim());
+      return { name, src };
+    }).filter((v) => v.src);
+  }
+
+  // YouTube links play in an iframe; anything else (.mp4) in a <video>.
+  function youtubeId(src) {
+    const m = src.match(/(?:youtube\.com\/embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function clearScreen() {
+    const screen = document.getElementById('video-modal-screen');
+    if (screen) screen.innerHTML = ''; // removing the player also stops it
+  }
+
+  function playVideo(list, index) {
+    const screen = document.getElementById('video-modal-screen');
+    const heading = document.getElementById('video-modal-title');
+    const tabs = document.querySelectorAll('#video-modal-tabs .video-modal__tab');
+    const video = list[index];
+    if (!screen || !video) return;
+
+    clearScreen();
+    const id = youtubeId(video.src);
+    if (id) {
+      // YouTube: instead of embedding (some videos show an error when they
+      // play inside another site), the screen shows the video's own cover
+      // with a play button. Clicking it opens the video on YouTube.
+      const link = document.createElement('a');
+      link.className = 'video-modal__poster';
+      link.href = `https://youtu.be/${id}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', `Watch ${video.name} on YouTube (opens a new tab)`);
+
+      const cover = document.createElement('img');
+      cover.className = 'video-modal__cover';
+      cover.alt = '';
+      // best quality first; YouTube answers with a tiny 120px image when it
+      // has no HD cover, so then fall back to the standard one
+      cover.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+      cover.addEventListener('load', () => {
+        if (cover.naturalWidth <= 120) cover.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      });
+      cover.addEventListener('error', () => { cover.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }, { once: true });
+
+      const overlay = document.createElement('span');
+      overlay.className = 'video-modal__overlay';
+      overlay.innerHTML = `<span class="video-modal__bigplay" aria-hidden="true"></span>
+        <span class="video-modal__cta">Watch ${video.name} on YouTube &#8599;</span>`;
+
+      link.append(cover, overlay);
+      screen.appendChild(link);
+    } else {
+      const player = document.createElement('video');
+      player.className = 'video-modal__player';
+      player.src = video.src;
+      player.controls = true;
+      player.playsInline = true;
+      screen.appendChild(player);
+      const playing = player.play();
+      if (playing && playing.catch) playing.catch(() => { /* user can press play */ });
+    }
+
+    if (heading) heading.textContent = video.name;
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function openVideo(list) {
+    const modal = document.getElementById('video-modal');
+    const tabsEl = document.getElementById('video-modal-tabs');
+    if (!modal || !list.length) return;
+
+    if (tabsEl) {
+      tabsEl.innerHTML = '';
+      tabsEl.hidden = list.length < 2;
+      list.forEach((video, i) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'video-modal__tab';
+        tab.setAttribute('role', 'tab');
+        tab.textContent = video.name;
+        tab.addEventListener('click', () => playVideo(list, i));
+        tabsEl.appendChild(tab);
+      });
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    playVideo(list, 0);
+  }
+
+  function closeVideo() {
+    const modal = document.getElementById('video-modal');
+    if (!modal || !modal.classList.contains('is-open')) return;
+    clearScreen();
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
   // Projects that open their own page instead of the lightbox.
   // Add a new entry here any time a project gets its own dedicated page.
   const PROJECT_PAGES = {
@@ -94,6 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const open = () => {
         if (card.dataset.soon === 'true') {
           openComingSoon();
+          return;
+        }
+        if (card.dataset.videos) {
+          openVideo(parseVideos(card.dataset.videos));
           return;
         }
         const page = PROJECT_PAGES[item.title];
@@ -134,7 +250,14 @@ document.addEventListener('DOMContentLoaded', () => {
     comingSoonClose?.addEventListener('click', closeComingSoon);
     comingSoonBackdrop?.addEventListener('click', closeComingSoon);
 
+    document.getElementById('video-modal-close')?.addEventListener('click', closeVideo);
+    document.getElementById('video-modal-backdrop')?.addEventListener('click', closeVideo);
+
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('video-modal')?.classList.contains('is-open')) {
+        closeVideo();
+        return;
+      }
       if (e.key === 'Escape' && comingSoonModal?.classList.contains('is-open')) {
         closeComingSoon();
         return;
@@ -174,6 +297,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initGalleryLightbox();
+
+  /* =========================================================
+     -0. ABOUT — scroll reveal (moved here from the old about.js)
+     Cards fade/slide up as they enter the screen. Cards in the
+     same row stagger together.
+  ========================================================= */
+  function initAboutReveal() {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (!cards.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      cards.forEach((card) => card.classList.add('is-visible'));
+      return;
+    }
+
+    const groups = new Map();
+    cards.forEach((card) => {
+      const parent = card.parentElement;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push(card);
+    });
+    groups.forEach((groupCards) => {
+      groupCards.forEach((card, i) => { card.style.transitionDelay = `${i * 0.12}s`; });
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    cards.forEach((card) => observer.observe(card));
+  }
+
+  initAboutReveal();
 
   /* =========================================================
      0. HERO — kinetic typography (DISABLED — hero now uses the
@@ -358,6 +519,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const logoImg = document.querySelector('.logo-img');
   if (logoImg) watchImage(logoImg, () => applyLogoFallback(logoImg));
+
+  const introImg = document.querySelector('.intro__img');
+  if (introImg) watchImage(introImg, () => applyImageFallback(introImg, 'Photo coming soon'));
 
   document.querySelectorAll('.project-image').forEach((img) => {
     watchImage(img, () => applyImageFallback(img, img.alt || 'Project image coming soon'));
